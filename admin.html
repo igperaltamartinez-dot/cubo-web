@@ -46,6 +46,8 @@
       <button class="sb-btn" onclick="irA('catalogo')" id="sb-catalogo">Catálogo Sismat</button>
       <button class="sb-btn" onclick="irA('importar')" id="sb-importar">Importar Sismat</button>
       <button class="sb-btn" onclick="irA('motor')" id="sb-motor">Motor de Precios</button>
+      <div class="sb-section">Herramientas</div>
+      <button class="sb-btn" onclick="irA('flipping')" id="sb-flipping">Calculadora Flipping</button>
       <div class="sb-section">Contenido</div>
       <button class="sb-btn" onclick="irA('obras')" id="sb-obras">Obras / Galería</button>
       <button class="sb-btn" onclick="irA('fotos')" id="sb-fotos">Fotos Landing</button>
@@ -303,6 +305,136 @@
             <input class="m-input" id="cfg-zona" placeholder="Buenos Aires">
           </div>
           <button class="btn-add" id="cfg-guardar" onclick="guardarConfiguracion()" style="align-self:flex-start">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALCULADORA FLIPPING -->
+    <div class="page" id="page-flipping">
+      <h1 class="page-tit">Calculadora de flipping</h1>
+      <p class="page-sub">Oferta máxima, precio de venta objetivo y reparto entre el inversor y CUBO.</p>
+
+      <div class="fl-modos">
+        <button class="fl-modo" data-modo="mao" onclick="flSetModo('mao')"><span class="fl-modo-t">Calcular MAO</span><span class="fl-modo-s">Cuánto puedo pagar</span></button>
+        <button class="fl-modo" data-modo="arv" onclick="flSetModo('arv')"><span class="fl-modo-t">Calcular ARV</span><span class="fl-modo-s">A cuánto tengo que vender</span></button>
+        <button class="fl-modo" data-modo="resultado" onclick="flSetModo('resultado')"><span class="fl-modo-t">Ver qué deja</span><span class="fl-modo-s">Tengo las dos puntas</span></button>
+      </div>
+      <p class="fl-modo-desc" id="fl-modo-desc"></p>
+
+      <div class="fl-grid">
+        <div class="fl-form">
+          <div class="fl-bloque">
+            <div class="fl-bloque-tit">Datos de la operación</div>
+            <label class="m-label">Dirección (opcional)</label>
+            <input class="m-input" data-fl="dir" type="text" placeholder="Ej: Uriburu 1200, 3°B">
+            <div id="fl-campo-arv">
+              <label class="m-label">ARV · precio de venta</label>
+              <div class="fl-inp"><span>US$</span><input data-fl="arv" type="number" min="0" inputmode="numeric"></div>
+              <p class="fl-hint">A cuánto se vende una vez terminada.</p>
+            </div>
+            <div id="fl-campo-compra">
+              <label class="m-label">Precio de compra</label>
+              <div class="fl-inp"><span>US$</span><input data-fl="compra" type="number" min="0" inputmode="numeric"></div>
+            </div>
+            <div class="fl-tres">
+              <div><label class="m-label">m² cubiertos</label><div class="fl-inp"><input data-fl="m2c" type="number" min="0" inputmode="decimal"><span>m²</span></div></div>
+              <div><label class="m-label">Semicub.</label><div class="fl-inp"><input data-fl="m2s" type="number" min="0" inputmode="decimal"><span>m²</span></div></div>
+              <div><label class="m-label">Descub.</label><div class="fl-inp"><input data-fl="m2d" type="number" min="0" inputmode="decimal"><span>m²</span></div></div>
+            </div>
+            <p class="fl-hint" id="fl-m2-hint"></p>
+          </div>
+
+          <div class="fl-bloque">
+            <div class="fl-bloque-tit">Obra y tiempos</div>
+            <div class="fl-dos">
+              <div><label class="m-label">Obra por m² comp.</label><div class="fl-inp"><span>US$</span><input data-fl="obraM2" type="number" min="0" inputmode="numeric"></div></div>
+              <div><label class="m-label">Obra total</label><div class="fl-inp"><span>US$</span><input data-fl="obra" type="number" min="0" inputmode="numeric"></div></div>
+            </div>
+            <p class="fl-hint">Escribí el total directo o llegá por el costo por m².</p>
+            <div class="fl-dos">
+              <div><label class="m-label">Tenencia mensual</label><div class="fl-inp"><span>US$</span><input data-fl="tenMes" type="number" min="0" inputmode="numeric"></div><p class="fl-hint">Expensas, impuestos, servicios.</p></div>
+              <div><label class="m-label">Duración</label><div class="fl-inp"><input data-fl="meses" type="number" min="1" inputmode="numeric"><span>meses</span></div></div>
+            </div>
+            <div id="fl-objetivo-wrap">
+              <label class="m-label">Rentabilidad anual objetivo del inversor</label>
+              <div class="fl-inp"><input data-fl="r" type="number" min="0" inputmode="decimal"><span>%</span></div>
+              <p class="fl-hint">Lo que le prometés al inversor por año, sobre la plata que pone.</p>
+            </div>
+          </div>
+
+          <div class="fl-bloque">
+            <div class="fl-bloque-tit">Gastos de compra y venta</div>
+            <div class="fl-lbl-row"><label class="m-label">Gastos de compra</label>
+              <div class="fl-unids"><button class="fl-unid" data-campo="gcU" data-u="%" onclick="flSetUnidad('gcU','%')">%</button><button class="fl-unid" data-campo="gcU" data-u="$" onclick="flSetUnidad('gcU','$')">US$</button></div></div>
+            <div class="fl-inp"><input data-fl="gc" type="number" min="0" inputmode="decimal"></div>
+            <p class="fl-hint" id="fl-gc-hint"></p>
+            <div class="fl-lbl-row"><label class="m-label">Costos de venta</label>
+              <div class="fl-unids"><button class="fl-unid" data-campo="cvU" data-u="%" onclick="flSetUnidad('cvU','%')">%</button><button class="fl-unid" data-campo="cvU" data-u="$" onclick="flSetUnidad('cvU','$')">US$</button></div></div>
+            <div class="fl-inp"><input data-fl="cv" type="number" min="0" inputmode="decimal"></div>
+            <p class="fl-hint" id="fl-cv-hint"></p>
+          </div>
+
+          <div class="fl-bloque">
+            <div class="fl-bloque-tit">El acuerdo con el inversor</div>
+            <div class="fl-dos">
+              <div><label class="m-label">El inversor aporta</label><div class="fl-inp"><input data-fl="aporta" type="number" min="0" max="100" inputmode="numeric"><span>%</span></div><p class="fl-hint" id="fl-aporta-hint"></p></div>
+              <div><label class="m-label">El inversor se lleva</label><div class="fl-inp"><input data-fl="lleva" type="number" min="0" max="100" inputmode="numeric"><span>%</span></div><p class="fl-hint" id="fl-lleva-hint"></p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fl-res">
+          <div class="fl-hero">
+            <div class="fl-hero-lbl" id="fl-hero-lbl"></div>
+            <div class="fl-hero-num" id="fl-hero-num"></div>
+            <div class="fl-hero-m2" id="fl-hero-m2"></div>
+            <p class="fl-hero-desc" id="fl-hero-desc"></p>
+            <p class="fl-alerta" id="fl-alerta" style="display:none"></p>
+          </div>
+
+          <div class="fl-kpis">
+            <div class="fl-kpi"><div class="fl-kpi-l">ARV</div><div class="fl-kpi-v" id="fl-r-arv"></div><div class="fl-kpi-s">Precio de venta</div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Compra</div><div class="fl-kpi-v" id="fl-r-compra"></div><div class="fl-kpi-s">Precio de adquisición</div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Inversión total</div><div class="fl-kpi-v" id="fl-r-inv"></div><div class="fl-kpi-s">Capital a financiar</div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Utilidad</div><div class="fl-kpi-v" id="fl-r-util"></div><div class="fl-kpi-s">Neta de gastos e intermediarios</div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Costos de venta</div><div class="fl-kpi-v" id="fl-r-cv"></div><div class="fl-kpi-s" id="fl-r-cv-sub"></div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Gastos de compra</div><div class="fl-kpi-v" id="fl-r-gc"></div><div class="fl-kpi-s" id="fl-r-gc-sub"></div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Tenencia</div><div class="fl-kpi-v" id="fl-r-ten"></div><div class="fl-kpi-s" id="fl-r-ten-sub"></div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">ARV neto</div><div class="fl-kpi-v" id="fl-r-arvneto"></div><div class="fl-kpi-s">Lo que queda al vender</div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Retorno del proyecto</div><div class="fl-kpi-v" id="fl-r-ret"></div><div class="fl-kpi-s" id="fl-r-ret-sub"></div></div>
+            <div class="fl-kpi"><div class="fl-kpi-l">Margen sobre el ARV</div><div class="fl-kpi-v" id="fl-r-margen"></div><div class="fl-kpi-s">Utilidad / venta</div></div>
+          </div>
+
+          <div class="fl-socios">
+            <div class="fl-socio">
+              <div class="fl-socio-tit" id="fl-inv-tit"></div>
+              <div class="fl-socio-row"><span>Ganancia</span><strong id="fl-inv-gan"></strong></div>
+              <div class="fl-socio-row"><span>ROI <em id="fl-inv-roi-sub"></em></span><strong id="fl-inv-roi"></strong></div>
+              <div class="fl-socio-row"><span>Capital que pone</span><strong id="fl-inv-cap"></strong></div>
+            </div>
+            <div class="fl-socio">
+              <div class="fl-socio-tit" id="fl-mgr-tit"></div>
+              <div class="fl-socio-row"><span>Ganancia</span><strong id="fl-mgr-gan"></strong></div>
+              <div class="fl-socio-row"><span>ROI <em id="fl-mgr-roi-sub"></em></span><strong id="fl-mgr-roi"></strong></div>
+              <div class="fl-socio-row"><span>Capital que pone</span><strong id="fl-mgr-cap"></strong></div>
+            </div>
+          </div>
+
+          <div class="fl-bloque">
+            <div class="fl-bloque-tit">Excel con fórmulas vivas</div>
+            <p class="fl-hint" style="margin-bottom:12px">Cambiás la venta, el plazo o la obra en la planilla y todo se recalcula.</p>
+            <button class="btn-save" onclick="flDescargarExcel()">Descargar Excel</button>
+          </div>
+
+          <div class="fl-bloque">
+            <div class="fl-bloque-tit">Escenarios</div>
+            <p class="fl-hint" style="margin-bottom:12px">Se guardan en este navegador. Tocá uno para volver a abrirlo tal cual.</p>
+            <div class="fl-esc-form">
+              <input class="m-input" id="fl-esc-nombre" type="text" placeholder="Nombre del escenario" onkeydown="if(event.key==='Enter')flGuardarEscenario()">
+              <button class="btn-save" onclick="flGuardarEscenario()">Guardar</button>
+            </div>
+            <div id="fl-esc-lista"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -669,5 +801,6 @@
 <script src="assets/js/admin/recetas.js"></script>
 <script src="assets/js/admin/catalogo-sismat.js"></script>
 <script src="assets/js/admin/fotos-landing.js"></script>
+<script src="assets/js/admin/flipping.js"></script>
 </body>
 </html>

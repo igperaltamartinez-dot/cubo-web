@@ -95,7 +95,7 @@ function irA(page) {
   document.querySelectorAll('.sb-btn').forEach(b => b.classList.remove('act'));
   document.getElementById('page-' + page).classList.add('act');
   document.getElementById('sb-' + page).classList.add('act');
-  const renders = { dashboard: cargarDashboard, leads: renderLeads, categorias: renderCats, recetas: iniciarRecetas, correlaciones: renderCorrs, obras: renderObras, fotos: iniciarFotosLanding, catalogo: iniciarCatalogoSismat, importar: iniciarImportarSismat, motor: iniciarMotor, configuracion: cargarConfiguracion };
+  const renders = { dashboard: cargarDashboard, leads: renderLeads, categorias: renderCats, recetas: iniciarRecetas, correlaciones: renderCorrs, obras: renderObras, fotos: iniciarFotosLanding, catalogo: iniciarCatalogoSismat, importar: iniciarImportarSismat, motor: iniciarMotor, configuracion: cargarConfiguracion, flipping: iniciarFlipping };
   if (renders[page]) renders[page]();
 }
 
