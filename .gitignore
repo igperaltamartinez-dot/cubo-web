@@ -9,9 +9,15 @@ Presupuestos/
 Instagram Post/
 Meta ADS/
 Analisis Competencia/
+Marketing/
+Editor IA/
 guia-instagram-cubo.html
 MARCA CUBO.png
 
 # Salidas de trabajo local
 _*.html
 *.bak
+
+# Permisos y claves locales (nunca al repo)
+*.env
+.env*
